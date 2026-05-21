@@ -1,0 +1,46 @@
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.summary-card mat-icon {
+  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.summary-card .count {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.summary-card .label {
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.summary-card.ok mat-icon {
+  color: #16a34a;
+}
+
+.summary-card.warn mat-icon {
+  color: #ca8a04;
+}
+
+.summary-card.info mat-icon {
+  color: #0ea5e9;
+}
+
+.summary-card.alert mat-icon {
+  color: #dc2626;
+}

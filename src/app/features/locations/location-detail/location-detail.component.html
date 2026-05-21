@@ -1,0 +1,19 @@
+@if (location) {
+  <div class="page-header row">
+    <div>
+      <h2>{{ location.description }}</h2>
+      <p>Location ID: {{ location.id }}</p>
+    </div>
+    <a mat-stroked-button [routerLink]="['/locations', location.id, 'edit']">Edit</a>
+  </div>
+  <mat-card>
+    <mat-card-content>
+      <dl class="detail-list">
+        <dt>ID</dt>
+        <dd>{{ location.id }}</dd>
+        <dt>Description</dt>
+        <dd>{{ location.description }}</dd>
+      </dl>
+    </mat-card-content>
+  </mat-card>
+}

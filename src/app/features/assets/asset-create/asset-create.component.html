@@ -1,0 +1,11 @@
+<div class="page-header"><h2>New asset</h2></div>
+<mat-card>
+  <mat-card-content>
+    <app-asset-form
+      [locations]="locations"
+      [submitting]="submitting"
+      (save)="save($event)"
+      (cancel)="cancel()"
+    />
+  </mat-card-content>
+</mat-card>

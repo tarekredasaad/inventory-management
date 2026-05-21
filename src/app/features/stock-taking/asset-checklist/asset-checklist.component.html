@@ -1,0 +1,14 @@
+<div class="checklist">
+  @for (asset of assets; track asset.id) {
+    <mat-card class="check-item">
+      <div class="check-info">
+        <strong>{{ asset.description }}</strong>
+        <span class="tag">{{ asset.tag }}</span>
+      </div>
+      <app-found-toggle
+        [isFound]="checks[asset.id] ?? null"
+        (isFoundChange)="update(asset.id, $event)"
+      />
+    </mat-card>
+  }
+</div>

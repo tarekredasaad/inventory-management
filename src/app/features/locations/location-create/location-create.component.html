@@ -1,0 +1,12 @@
+<div class="page-header">
+  <h2>New location</h2>
+</div>
+<mat-card>
+  <mat-card-content>
+    <app-location-form
+      [submitting]="submitting"
+      (save)="save($event)"
+      (cancel)="cancel()"
+    />
+  </mat-card-content>
+</mat-card>

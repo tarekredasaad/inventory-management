@@ -1,0 +1,29 @@
+@if (session) {
+  <div class="page-header row">
+    <div>
+      <h2>Stock-taking #{{ session.id }}</h2>
+      <p>{{ locationName }} · {{ session.time | appDate }}</p>
+    </div>
+    <a mat-flat-button color="primary" [routerLink]="['/reports', session.id]">
+      View report
+    </a>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <ul class="detail-rows">
+        @for (row of rows; track row.asset.id) {
+          <li>
+            <span>
+              <strong>{{ row.asset.description }}</strong>
+              <small>{{ row.asset.tag }}</small>
+            </span>
+            <mat-chip [class.found]="row.isFound" [class.missing]="!row.isFound">
+              {{ row.isFound ? 'Found' : 'Not found' }}
+            </mat-chip>
+          </li>
+        }
+      </ul>
+    </mat-card-content>
+  </mat-card>
+}

@@ -1,0 +1,36 @@
+<div class="page-header row">
+  <div>
+    <h2>Assets</h2>
+    <p>Track physical items and their assigned locations</p>
+  </div>
+  <a mat-flat-button color="primary" routerLink="/assets/new">
+    <mat-icon>add</mat-icon>
+    New asset
+  </a>
+</div>
+
+<mat-card>
+  <mat-card-content class="toolbar">
+    <app-search-box placeholder="Search assets…" (search)="onSearch($event)" />
+  </mat-card-content>
+
+  @if (filtered.length === 0) {
+    <app-empty-state
+      icon="inventory_2"
+      title="No assets found"
+      message="Register assets with unique RFID tags."
+    >
+      <a mat-stroked-button routerLink="/assets/new">Create asset</a>
+    </app-empty-state>
+  } @else {
+    <app-data-table [columns]="columns" [data]="paginated" [actions]="actions" />
+    <div class="table-footer">
+      <app-pagination
+        [page]="page"
+        [pageSize]="pageSize"
+        [total]="filtered.length"
+        (pageChange)="onPageChange($event)"
+      />
+    </div>
+  }
+</mat-card>

@@ -1,0 +1,25 @@
+.empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: #64748b;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.6;
+}
+
+.empty-state h3 {
+  margin: 0 0 0.5rem;
+  color: #334155;
+  font-size: 1.125rem;
+}
+
+.empty-state p {
+  margin: 0;
+  max-width: 28rem;
+  margin-inline: auto;
+}

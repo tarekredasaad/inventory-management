@@ -1,0 +1,24 @@
+<div class="page-header row">
+  <div>
+    <h2>Stock taking</h2>
+    <p>History of inventory count sessions</p>
+  </div>
+  <a mat-flat-button color="primary" routerLink="/stock-taking/new">
+    <mat-icon>add</mat-icon>
+    New session
+  </a>
+</div>
+
+<mat-card>
+  @if (sessions.length === 0) {
+    <app-empty-state
+      icon="fact_check"
+      title="No stock-taking sessions"
+      message="Start a session to verify assets at a location."
+    >
+      <a mat-stroked-button routerLink="/stock-taking/new">Start session</a>
+    </app-empty-state>
+  } @else {
+    <app-data-table [columns]="columns" [data]="sessions" [actions]="actions" />
+  }
+</mat-card>

@@ -1,0 +1,17 @@
+<header class="navbar">
+  <div class="navbar-start">
+    <h1 class="page-title">Inventory Management</h1>
+  </div>
+  <div class="navbar-end">
+    <span class="user-role">{{ auth.role() }}</span>
+    <button mat-icon-button type="button" [matMenuTriggerFor]="userMenu" aria-label="User menu">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item type="button" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Sign out</span>
+      </button>
+    </mat-menu>
+  </div>
+</header>

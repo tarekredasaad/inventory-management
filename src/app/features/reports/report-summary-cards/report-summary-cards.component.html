@@ -1,0 +1,30 @@
+<div class="summary-grid">
+  <mat-card class="summary-card ok">
+    <mat-icon>check_circle</mat-icon>
+    <div>
+      <span class="count">{{ report.foundInCorrectLocation.length }}</span>
+      <span class="label">Found in place</span>
+    </div>
+  </mat-card>
+  <mat-card class="summary-card warn">
+    <mat-icon>help_outline</mat-icon>
+    <div>
+      <span class="count">{{ report.missingAssets.length }}</span>
+      <span class="label">Missing</span>
+    </div>
+  </mat-card>
+  <mat-card class="summary-card info">
+    <mat-icon>info</mat-icon>
+    <div>
+      <span class="count">{{ report.unexpectedAssets.length }}</span>
+      <span class="label">Unexpected</span>
+    </div>
+  </mat-card>
+  <mat-card class="summary-card alert">
+    <mat-icon>swap_horiz</mat-icon>
+    <div>
+      <span class="count">{{ report.assetsFromOtherLocations.length }}</span>
+      <span class="label">From other locations</span>
+    </div>
+  </mat-card>
+</div>

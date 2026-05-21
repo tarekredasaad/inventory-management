@@ -1,0 +1,8 @@
+<mat-button-toggle-group
+  [value]="isFound === null ? null : isFound ? 'found' : 'missing'"
+  (change)="setFound($any($event).value === 'found')"
+  aria-label="Asset found status"
+>
+  <mat-button-toggle value="found">Found</mat-button-toggle>
+  <mat-button-toggle value="missing">Not found</mat-button-toggle>
+</mat-button-toggle-group>

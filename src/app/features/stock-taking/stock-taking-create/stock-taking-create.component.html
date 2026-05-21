@@ -1,0 +1,50 @@
+<div class="page-header">
+  <h2>New stock-taking session</h2>
+  <p>Select a location and mark each asset as found or not found</p>
+</div>
+
+<mat-card class="section">
+  <mat-card-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Location</mat-label>
+      <mat-select
+        [(ngModel)]="selectedLocationId"
+        (selectionChange)="onLocationChange()"
+      >
+        @for (loc of locations; track loc.id) {
+          <mat-option [value]="loc.id">{{ loc.description }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </mat-card-content>
+</mat-card>
+
+@if (selectedLocationId && assets.length) {
+  <mat-card class="section">
+    <mat-card-header>
+      <mat-card-title>Assets at this location</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <app-asset-checklist
+        [assets]="assets"
+        [checks]="checks"
+        (checksChange)="checks = $event"
+      />
+    </mat-card-content>
+  </mat-card>
+
+  <div class="form-actions">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      [disabled]="submitting"
+      (click)="save()"
+    >
+      Save session
+    </button>
+  </div>
+} @else if (selectedLocationId) {
+  <p class="muted">No assets registered at this location.</p>
+}

@@ -1,0 +1,51 @@
+<div class="page-header">
+  <h2>Dashboard</h2>
+  <p>Overview of your inventory operations</p>
+</div>
+
+<div class="stats-grid">
+  <mat-card class="stat-card">
+    <mat-icon>place</mat-icon>
+    <div class="stat-body">
+      <span class="stat-value">{{ locationCount }}</span>
+      <span class="stat-label">Locations</span>
+    </div>
+    <a routerLink="/locations" class="stat-link">Manage</a>
+  </mat-card>
+  <mat-card class="stat-card">
+    <mat-icon>inventory_2</mat-icon>
+    <div class="stat-body">
+      <span class="stat-value">{{ assetCount }}</span>
+      <span class="stat-label">Assets</span>
+    </div>
+    <a routerLink="/assets" class="stat-link">Manage</a>
+  </mat-card>
+  <mat-card class="stat-card">
+    <mat-icon>fact_check</mat-icon>
+    <div class="stat-body">
+      <span class="stat-value">{{ stockTakingCount }}</span>
+      <span class="stat-label">Stock-taking sessions</span>
+    </div>
+    <a routerLink="/stock-taking" class="stat-link">View</a>
+  </mat-card>
+</div>
+
+<mat-card class="recent-card">
+  <mat-card-header>
+    <mat-card-title>Recent stock-taking</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @if (recentSessions.length === 0) {
+      <p class="muted">No sessions yet. Start a stock-taking from the Stock Taking page.</p>
+    } @else {
+      <ul class="recent-list">
+        @for (s of recentSessions; track s.id) {
+          <li>
+            <a [routerLink]="['/stock-taking', s.id]">Session #{{ s.id }}</a>
+            <span class="muted">{{ s.time | date: 'medium' }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,10 @@
+<mat-form-field appearance="outline" class="search-field">
+  <mat-label>{{ placeholder }}</mat-label>
+  <input
+    matInput
+    [ngModel]="value"
+    (ngModelChange)="onInput($event)"
+    [placeholder]="placeholder"
+  />
+  <mat-icon matPrefix>search</mat-icon>
+</mat-form-field>

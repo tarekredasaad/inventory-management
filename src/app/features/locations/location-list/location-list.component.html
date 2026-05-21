@@ -1,0 +1,40 @@
+<div class="page-header row">
+  <div>
+    <h2>Locations</h2>
+    <p>Manage physical sites where assets are stored</p>
+  </div>
+  <a mat-flat-button color="primary" routerLink="/locations/new">
+    <mat-icon>add</mat-icon>
+    New location
+  </a>
+</div>
+
+<mat-card>
+  <mat-card-content class="toolbar">
+    <app-search-box
+      placeholder="Search locations…"
+      [value]="searchTerm"
+      (search)="onSearch($event)"
+    />
+  </mat-card-content>
+
+  @if (filtered.length === 0) {
+    <app-empty-state
+      icon="place"
+      title="No locations found"
+      message="Create a location to organize your assets."
+    >
+      <a mat-stroked-button routerLink="/locations/new">Create location</a>
+    </app-empty-state>
+  } @else {
+    <app-data-table [columns]="columns" [data]="paginated" [actions]="actions" />
+    <div class="table-footer">
+      <app-pagination
+        [page]="page"
+        [pageSize]="pageSize"
+        [total]="filtered.length"
+        (pageChange)="onPageChange($event)"
+      />
+    </div>
+  }
+</mat-card>

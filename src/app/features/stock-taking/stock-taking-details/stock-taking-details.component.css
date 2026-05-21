@@ -1,0 +1,36 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.detail-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.detail-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 1rem;
+}
+
+.detail-rows small {
+  display: block;
+  color: #64748b;
+}
+
+mat-chip.found {
+  background: #dcfce7;
+  color: #166534;
+}
+
+mat-chip.missing {
+  background: #fee2e2;
+  color: #991b1b;
+}

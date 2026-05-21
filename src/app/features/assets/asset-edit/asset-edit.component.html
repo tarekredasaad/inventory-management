@@ -1,0 +1,14 @@
+<div class="page-header"><h2>Edit asset</h2></div>
+<mat-card>
+  <mat-card-content>
+    @if (asset) {
+      <app-asset-form
+        [asset]="asset"
+        [locations]="locations"
+        [submitting]="submitting"
+        (save)="save($event)"
+        (cancel)="cancel()"
+      />
+    }
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,82 @@
+@if (report) {
+  <div class="page-header">
+    <h2>Inventory report</h2>
+    <p>
+      {{ report.locationName }} · {{ report.sessionTime | appDate }}
+    </p>
+    <p class="intro">
+      This report compares what should be at this location with what was found
+      during the stock-taking session.
+    </p>
+  </div>
+
+  <app-report-summary-cards [report]="report" />
+
+  <section class="report-section">
+    <h3>Found where expected</h3>
+    <p class="section-desc">These items belong here and were found during the count.</p>
+    @if (report.foundInCorrectLocation.length) {
+      <ul class="asset-list success">
+        @for (item of report.foundInCorrectLocation; track trackItem($index, item)) {
+          <li>{{ item.description }} <span class="tag">({{ item.tag }})</span></li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">None recorded.</p>
+    }
+  </section>
+
+  <section class="report-section">
+    <h3>Missing items</h3>
+    <p class="section-desc">These should be here but were not found.</p>
+    @if (report.missingAssets.length) {
+      <ul class="asset-list warn">
+        @for (item of report.missingAssets; track trackItem($index, item)) {
+          <li>{{ item.description }} <span class="tag">({{ item.tag }})</span></li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">No missing items — great!</p>
+    }
+  </section>
+
+  <section class="report-section">
+    <h3>Unexpected items</h3>
+    <p class="section-desc">Found here but not listed for this location.</p>
+    @if (report.unexpectedAssets.length) {
+      <ul class="asset-list info">
+        @for (item of report.unexpectedAssets; track trackItem($index, item)) {
+          <li>{{ item.description }} <span class="tag">({{ item.tag }})</span></li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">None.</p>
+    }
+  </section>
+
+  <section class="report-section">
+    <h3>Items from other locations</h3>
+    <p class="section-desc">
+      Found here but normally assigned elsewhere — may need to be moved back.
+    </p>
+    @if (report.assetsFromOtherLocations.length) {
+      <ul class="asset-list alert">
+        @for (item of report.assetsFromOtherLocations; track trackItem($index, item)) {
+          <li>
+            {{ item.description }}
+            <span class="tag">({{ item.tag }})</span>
+            <span class="meta">Usually at: {{ item.expectedLocation }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">None.</p>
+    }
+  </section>
+} @else {
+  <app-empty-state
+    icon="assessment"
+    title="Loading report…"
+    message="Please wait while we prepare your inventory report."
+  />
+}

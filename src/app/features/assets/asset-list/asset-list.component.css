@@ -1,0 +1,15 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.toolbar {
+  padding-bottom: 0 !important;
+}
+
+.table-footer {
+  padding: 0 1rem 1rem;
+}
